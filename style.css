@@ -1,0 +1,158 @@
+@charset "UTF-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 游ゴシック体, "Yu Gothic", YuGothic, "Hiragino Kaku Gothic ProN", Helvetica, Arial, Meiryo, メイリオ, sans-serif !important;
+}
+
+/* ===== worries ===== */
+.worries {
+    position: relative;
+    padding: 72px 16px 0;
+    overflow: hidden;
+    background: #ededed;
+    /* 全体の薄いグレー */
+}
+
+/* もや背景（上） */
+.worries::before {
+    content: "";
+    position: absolute;
+    inset: -120px -80px auto -80px;
+    height: 360px;
+    background: #dcdcdc;
+    border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%;
+    opacity: .9;
+    z-index: 0;
+}
+
+/* もや背景（下） */
+.worries::after {
+    content: "";
+    position: absolute;
+    inset: auto -120px -220px -120px;
+    height: 520px;
+    background: #d7d7d7;
+    border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+    opacity: .8;
+    z-index: 0;
+}
+
+.worries__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.worries__lead {
+    margin: 0 0 10px;
+    font-size: 16px;
+    letter-spacing: .04em;
+    color: #111;
+}
+
+.worries__title {
+    margin: 0 0 34px;
+    font-size: clamp(22px, 4.2vw, 34px);
+    line-height: 1.35;
+    letter-spacing: .04em;
+    color: #111;
+    display: inline-block;
+    /* 下線がタイトル幅だけになる */
+    border-bottom: 3px solid #111;
+    padding-bottom: 10px;
+}
+
+.worries__title-em {
+    color: #2563eb;
+    /* 青（好みで調整OK） */
+    font-weight: 800;
+}
+
+/* checklist */
+.worries__list {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 640px;
+    text-align: left;
+    display: grid;
+    gap: 22px;
+}
+
+.worries__item {
+    position: relative;
+    padding-left: 44px;
+    font-size: 18px;
+    line-height: 1.7;
+    letter-spacing: .03em;
+    color: #111;
+}
+
+/* チェックボックス（線が細い方がリッチ寄り） */
+.worries__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .25em;
+    width: 26px;
+    height: 26px;
+    border: 2px solid #111;
+    border-radius: 4px;
+    background: transparent;
+}
+
+.worries__item::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: .55em;
+    width: 12px;
+    height: 7px;
+    border-left: 2px solid #111;
+    border-bottom: 2px solid #111;
+    transform: rotate(-45deg);
+}
+
+/* 画像 */
+.worries__img {
+    margin-top: 44px;
+    display: grid;
+    place-items: center;
+}
+
+.worries__img img {
+    width: min(380px, 84vw);
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .12));
+}
+
+/* SP微調整 */
+@media (max-width: 480px) {
+    .worries {
+        padding-top: 56px;
+    }
+
+    .worries__title {
+        margin-bottom: 26px;
+        border-bottom-width: 2px;
+    }
+
+    .worries__item {
+        font-size: 16px;
+        padding-left: 40px;
+    }
+
+    .worries__item::before {
+        width: 24px;
+        height: 24px;
+    }
+}
